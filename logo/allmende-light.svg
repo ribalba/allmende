@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 100" role="img" aria-labelledby="name">
+  <title id="name">Allmende</title>
+  <g fill="#3fa874">
+    <path d="M0 100 54 0h40l54 100h-35L74 26 35 100Z"/>
+    <circle cx="74" cy="80" r="20"/>
+  </g>
+  <g fill="#efebe1" fill-rule="evenodd" transform="translate(166 20)">
+    <path d="M0 60 19 0h16l19 60H40l-3.8-13H17.8L14 60ZM21 35h12L27 13Z"/>
+    <path d="M63 0h13v47h26v13H63ZM113 0h13v47h26v13h-39Z"/>
+    <path d="M162 60V0h12l11 23 11-23h12v60h-13V26l-7 16h-6l-7-16v34Z"/>
+    <path d="M219 0h40v12h-27v11h22v12h-22v13h27v12h-40Z"/>
+    <path d="M270 60V0h13l18 34V0h13v60h-13l-18-34v34Z"/>
+    <path d="M325 0h20q22 0 22 21v18q0 21-22 21h-20ZM338 12v36h6q10 0 10-10V22q0-10-10-10Z"/>
+    <path d="M378 0h40v12h-27v11h22v12h-22v13h27v12h-40Z"/>
+  </g>
+</svg>

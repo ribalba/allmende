@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="logo/allmende-light.svg">
+  <img src="logo/allmende.svg" alt="Allmende" width="360">
+</picture>
+
 # Allmende
 
 Allmende is German for the commons. This repository holds the website of the
@@ -45,6 +50,20 @@ headers in `nginx.conf` first.
 
 The first address was misspelled as `almende.sensationtech.com`. nginx redirects
 it with a 301 to the correct domain, so old links keep working.
+
+## Logo
+
+You are welcome to use the logo when you write about Allmende, link to it or
+announce an event. Please do not change the shapes or colours.
+
+| File | Use it for |
+| --- | --- |
+| [`logo/allmende.svg`](logo/allmende.svg), [`.png`](logo/allmende.png) | Light backgrounds |
+| [`logo/allmende-light.svg`](logo/allmende-light.svg), [`.png`](logo/allmende-light.png) | Dark backgrounds |
+| [`logo/allmende-icon.svg`](logo/allmende-icon.svg), [`.png`](logo/allmende-icon.png) | Avatars, icons and small spaces |
+
+The colours are green `#1d6b45`, ink `#161513` and paper `#efebe1`. On dark
+backgrounds the green is `#3fa874`.
 
 ## Contributing
 
