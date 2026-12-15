@@ -1,0 +1,60 @@
+// Schematic carbon intensity over one day (relative, 0..1). Lower around midday when solar is up.
+const day = [.78, .80, .82, .83, .82, .78, .70, .58, .44, .32, .24, .19, .17, .19, .25, .36, .50, .66, .80, .86, .88, .86, .83, .80];
+const threshold = .35;
+const bars = document.querySelector('.grid-day .bars');
+if (bars) {
+  for (const v of day) {
+    const i = document.createElement('i');
+    i.style.setProperty('--h', `${Math.round(v * 100)}%`);
+    if (v <= threshold) i.className = 'on';
+    bars.appendChild(i);
+  }
+}
+
+// Reveal on scroll.
+const targets = document.querySelectorAll('.thesis, .reveal');
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) {
+      e.target.classList.add('seen');
+      io.unobserve(e.target);
+    }
+  }
+}, { rootMargin: '0px 0px -25% 0px', threshold: 0.15 });
+targets.forEach((t) => io.observe(t));
+
+// Break the hero word after load.
+setTimeout(() => {
+  document.querySelector('.crack')?.classList.add('broken');
+}, 300);
+
+// Chapter headings: large when the chapter starts, then they shrink and dock on the left.
+// The numbers under the heading mark which point of the chapter is being read.
+(() => {
+  const wide = matchMedia('(min-width: 1001px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const BIG = 2.2;
+  const chapters = [...document.querySelectorAll('.chapter')].map((ch) => ({
+    ch,
+    h2: ch.querySelector('.chapter-head h2'),
+    count: ch.querySelector('.chapter-head .count'),
+    marks: [...ch.querySelectorAll('.chapter-head .count span')],
+    theses: [...ch.querySelectorAll('.thesis')],
+  }));
+  function update() {
+    const vh = innerHeight;
+    for (const c of chapters) {
+      const top = c.ch.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, (72 - top) / (vh * 0.3)));
+      const animate = wide.matches && !still.matches;
+      c.h2.style.transform = animate ? `scale(${BIG - (BIG - 1) * p})` : '';
+      c.count.style.opacity = !animate || p > 0.85 ? 1 : 0;
+      let n = 0;
+      c.theses.forEach((t, i) => { if (t.getBoundingClientRect().top < vh * 0.4) n = i; });
+      c.marks.forEach((m, i) => m.classList.toggle('on', i === n));
+    }
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
