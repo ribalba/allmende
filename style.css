@@ -434,6 +434,7 @@ footer {
   letter-spacing: -.02em;
 }
 .steps p { margin: 0; font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.4; }
+.plan .note { margin: 1.6em 0 0; font-size: 1rem; color: color-mix(in srgb, var(--ink) 70%, var(--paper)); }
 @media (max-width: 800px) {
   .steps li { grid-template-columns: 1fr; row-gap: .5em; }
 }
