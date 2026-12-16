@@ -6,7 +6,7 @@
 # Allmende
 
 Allmende is German for the commons. This repository holds the website of the
-project at https://allmende.sensationtech.com.
+project at https://allmende.ai.
 
 AI is here to stay. But it is broken. The page lists what we think is wrong with
 AI today and what we want to do about it. We want an open AI that is trained on
@@ -48,8 +48,9 @@ the files and sets the security headers, including a strict Content Security
 Policy. If you add a file type or load something from another server, check the
 headers in `nginx.conf` first.
 
-The first address was misspelled as `almende.sensationtech.com`. nginx redirects
-it with a 301 to the correct domain, so old links keep working.
+The site lives at `allmende.ai`. nginx redirects `www.allmende.ai` and the older
+addresses `allmende.sensationtech.com` and the misspelled `almende.sensationtech.com`
+there with a 301, so old links keep working.
 
 ## Logo
 
