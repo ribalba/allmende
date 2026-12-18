@@ -24,8 +24,8 @@ cookies.
 | `index.html` | The whole manifesto on one page |
 | `impressum.html` | The legal notice (in German) |
 | `style.css` | All styles |
-| `main.js` | Scroll reveals, the chapter headings and the green grid chart |
-| `img/` | Images. `musk.jpg` is a still from a public domain video, see the Impressum |
+| `main.js` | Scroll reveals, the chapter headings, the green grid chart and the random order of the people |
+| `img/` | Images. `musk.webp` is a still from a public domain video, see the Impressum |
 | `Dockerfile`, `nginx.conf` | The container that serves the site |
 
 The page also works without JavaScript. Everything is then shown at once

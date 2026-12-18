@@ -11,17 +11,33 @@ if (bars) {
   }
 }
 
-// Reveal on scroll.
-const targets = document.querySelectorAll('.thesis, .reveal');
-const io = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (e.isIntersecting) {
-      e.target.classList.add('seen');
-      io.unobserve(e.target);
-    }
+// Show the people in a random order on every load, so nobody is always first.
+for (const list of document.querySelectorAll('[data-shuffle]')) {
+  const items = [...list.children];
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
   }
-}, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
-targets.forEach((t) => io.observe(t));
+  list.append(...items);
+}
+
+// Reveal on scroll.
+function reveal(selector, options) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('seen');
+        io.unobserve(e.target);
+      }
+    }
+  }, options);
+  document.querySelectorAll(selector).forEach((t) => io.observe(t));
+}
+reveal('.reveal', { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+// A claim is struck only when it is the one being read, not while the reader is still on the one above.
+// READ_LINE is the share of the viewport height a thesis has to reach. The chapter numbers use it too.
+const READ_LINE = 0.4;
+reveal('.thesis', { rootMargin: `0px 0px -${(1 - READ_LINE) * 100}% 0px` });
 
 // Break the hero word after load.
 setTimeout(() => {
@@ -50,7 +66,7 @@ setTimeout(() => {
       c.h2.style.transform = animate ? `scale(${BIG - (BIG - 1) * p})` : '';
       c.count.style.opacity = !animate || p > 0.85 ? 1 : 0;
       let n = 0;
-      c.theses.forEach((t, i) => { if (t.getBoundingClientRect().top < vh * 0.4) n = i; });
+      c.theses.forEach((t, i) => { if (t.getBoundingClientRect().top < vh * READ_LINE) n = i; });
       c.marks.forEach((m, i) => m.classList.toggle('on', i === n));
     }
   }

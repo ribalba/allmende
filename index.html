@@ -63,7 +63,8 @@
           <div class="right">
             <ul>
               <li><span>We train on open data sets and on data people choose to give us.</span></li>
-              <li><span>Where we can, the model cites the source it learned from.</span></li>
+              <li><span>A lot of the open data sets already exist, and people have confirmed that they can be used to train AI.</span></li>
+              <li><span>Where we can, the model cites the source it learned from. And we want to work on some model of compensation.</span></li>
             </ul>
           </div>
         </div>
@@ -100,8 +101,8 @@
           <div class="right">
             <ul>
               <li><span>We are building a distributed compute cluster from donated CPU and GPU time.</span></li>
-              <li><span>It only runs when the grid is green.</span></li>
-              <li><span>We use it only for training. Answers come from the model on your own device, not from a peer-to-peer network.</span></li>
+              <li><span>We use the cluster only for training, and only when the grid is green.</span></li>
+              <li><span>The finished model runs on your own device, so you can use it at any time how you want.</span></li>
             </ul>
           </div>
           <figure class="grid-day right-extra" aria-label="Schematic of one day of grid carbon intensity. Training runs only in the clean hours around midday.">
@@ -169,7 +170,7 @@
   <section class="chapter" id="power">
     <header class="chapter-head">
       <h2>Power</h2>
-      <p class="count" aria-hidden="true"><span>08</span> <span>09</span> <span>10</span></p>
+      <p class="count" aria-hidden="true"><span>08</span> <span>09</span> <span>10</span> <span>11</span></p>
     </header>
     <ol class="theses">
 
@@ -178,9 +179,9 @@
         <div class="body">
           <p class="wrong"><span>AI is controlled by big corporations with no morals.</span></p>
           <figure class="evidence">
-            <img src="img/musk.jpg" alt="Elon Musk with his right arm raised in a straight-arm salute at a lectern, 20 January 2025" loading="lazy"
+            <img src="img/musk.webp" alt="Elon Musk with his right arm raised in a straight-arm salute at a lectern, 20 January 2025" loading="lazy"
                  onerror="this.parentNode.classList.add('missing')">
-            <div class="placeholder">img/musk.jpg</div>
+            <div class="placeholder">img/musk.webp</div>
             <figcaption>Elon Musk at the rally for Donald Trump&rsquo;s inauguration, Washington, 20 January 2025. Still from a public domain video by the Joint Congressional Committee on Inaugural Ceremonies.</figcaption>
           </figure>
           <div class="right">
@@ -196,6 +197,19 @@
       <li class="thesis">
         <span class="num">09</span>
         <div class="body">
+          <p class="wrong"><span>Every question you ask makes the big AI companies bigger.</span></p>
+          <div class="right">
+            <ul>
+              <li><span>Google learned from every search until no one could catch up. The large AI providers now learn from every chat and every rating.</span></li>
+              <li><span>We are building an open feedback system for open models. Your conversations stay on your device and only the feedback you give is shared.</span></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="thesis">
+        <span class="num">10</span>
+        <div class="body">
           <p class="wrong"><span>AI companies are shaping what will become the truth.</span></p>
           <div class="right">
             <ul>
@@ -207,7 +221,7 @@
       </li>
 
       <li class="thesis">
-        <span class="num">10</span>
+        <span class="num">11</span>
         <div class="body">
           <p class="wrong"><span>AI is controlled by the US and China.</span></p>
           <div class="right">
@@ -242,6 +256,8 @@
       <li><a href="https://github.com/Green-Software-Foundation/carbon-aware-sdk">Carbon Aware SDK</a></li>
       <li><a href="https://github.com/green-coding-solutions/green-metrics-tool">Green Metrics Tool</a></li>
       <li><a href="https://github.com/mlco2/codecarbon">CodeCarbon</a></li>
+      <li><a href="https://divviup.org">Divvi Up</a></li>
+      <li><a href="https://invent.kde.org/frameworks/kuserfeedback">KUserFeedback</a></li>
     </ul>
     <p class="missing-piece reveal">What is missing is the glue. That is what we build.</p>
   </section>
@@ -263,7 +279,7 @@
       <li class="reveal">
         <span class="num">03</span>
         <h3><span>An open and free dataset</span></h3>
-        <p>Built from openly licensed sources and from data people choose to give us.</p>
+        <p>Built from openly licensed sources and from data people choose to give us. The open sources already exist and are confirmed for AI training.</p>
       </li>
       <li class="reveal">
         <span class="num">04</span>
@@ -275,12 +291,44 @@
         <h3><span>An evaluation tool</span></h3>
         <p>Anyone can fine-tune the models and see whether they got better.</p>
       </li>
+      <li class="reveal">
+        <span class="num">06</span>
+        <h3><span>A private feedback tool for AI</span></h3>
+        <p>Apps that run open models use it to send ratings back. Nobody can read a single rating, and the totals are public for everyone to build better models.</p>
+      </li>
     </ol>
     <p class="note reveal">Until our first model is ready, we use other LLMs to help with the development. After that we switch to our own. We know that not everyone likes this, so we want to be open about it.</p>
   </section>
 
+  <!-- Team -->
+  <section class="team" id="team">
+    <h2 class="reveal">The people behind this.</h2>
+    <ul class="portraits reveal" data-shuffle>
+      <li>
+        <img src="img/people/geerd-dietger-hoffmann.webp" alt="" width="400" height="400" loading="lazy">
+        <p>Geerd-Dietger (Didi) Hoffmann</p>
+      </li>
+      <li>
+        <img src="img/people/verena-majuntke.webp" alt="" width="400" height="400" loading="lazy">
+        <p>Prof. Dr. Verena Majuntke</p>
+      </li>
+      <li>
+        <img src="img/people/nico-goernitz.webp" alt="" width="400" height="400" loading="lazy">
+        <p>Dr. Nico Görnitz</p>
+      </li>
+      <li>
+        <img src="img/people/olaf-link.webp" alt="" width="200" height="200" loading="lazy">
+        <p>Olaf Link</p>
+      </li>
+      <li>
+        <img src="img/people/marius-kloft.webp" alt="" width="400" height="400" loading="lazy">
+        <p>Prof. Dr. Marius Kloft</p>
+      </li>
+    </ul>
+  </section>
+
   <section class="cta" id="hack">
-    <h2 class="reveal">Let&rsquo;s start hacking.</h2>
+    <h2 class="reveal">Join the effort.</h2>
     <div class="boxes reveal">
       <div class="box">
         <h3>Next meeting</h3>
@@ -299,6 +347,14 @@
         <a class="button secondary" href="https://mailchi.mp/0b2618edda46/allmendeai">Get the newsletter</a>
       </div>
     </div>
+  </section>
+
+  <!-- Supporters -->
+  <section class="supporters" id="supporters">
+    <h2 class="reveal">Companies that support the effort.</h2>
+    <ul class="reveal">
+      <li><a href="https://www.green-coding.io"><img src="img/supporters/green-coding-solutions.webp" alt="Green Coding Solutions" width="480" height="142" loading="lazy"></a></li>
+    </ul>
   </section>
 
 </main>

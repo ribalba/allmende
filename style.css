@@ -419,12 +419,12 @@ footer {
   list-style: none;
   margin: 0;
   padding: 0;
-  columns: 3 9rem;
+  columns: 4 9rem;
   column-gap: 2rem;
-  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  font-size: 1rem;
 }
-.stack li { break-inside: avoid; padding: .25em 0; }
-.stack a { text-decoration: none; border-bottom: 2px solid var(--green); }
+.stack li { break-inside: avoid; padding: .15em 0; }
+.stack a { text-decoration: none; border-bottom: 1px solid var(--green); }
 .stack a:hover, .stack a:focus-visible { background: var(--green); color: var(--paper); }
 .missing-piece { margin: 1.4em 0 0; font-size: clamp(1.4rem, 3vw, 2.4rem); font-style: italic; }
 
@@ -465,6 +465,70 @@ footer {
 @media (max-width: 800px) {
   .steps li { grid-template-columns: 1fr; row-gap: .5em; }
 }
+
+/* the people */
+.team {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 9vh 0 7vh;
+  border-top: 3px solid var(--ink);
+}
+.team h2 {
+  margin: 0 0 .7em;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.8vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.portraits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2rem;
+}
+/* 200px because that is the size of the smallest photo we have */
+.portraits img {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+}
+.portraits p { margin: .7em 0 0; font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.25; }
+@media (max-width: 1000px) {
+  .portraits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .portraits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.2rem; }
+}
+
+/* companies that support the effort */
+.supporters {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5vh 0 7vh;
+  border-top: 1px solid var(--rule);
+}
+.supporters h2 {
+  margin: 0 0 .7em;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.supporters ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem 3rem;
+}
+.supporters img { display: block; width: 240px; max-width: 100%; height: auto; }
 
 footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 2rem; }
 footer p { margin: 0; }
