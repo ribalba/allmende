@@ -488,7 +488,7 @@ footer {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 2rem;
 }
-/* 200px because that is the size of the smallest photo we have */
+/* half the size of the 400px photos so they stay sharp on high density screens */
 .portraits img {
   display: block;
   width: 100%;
