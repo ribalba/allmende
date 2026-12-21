@@ -77,10 +77,26 @@ h1 {
   letter-spacing: -.035em;
 }
 h1 .line { display: block; }
+/* each sentence stays together, so a line only breaks between two sentences while there is room */
+.tagline {
+  margin: 0 0 .7em;
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.tagline > span { display: inline-block; text-wrap: balance; }
+.tagline mark {
+  color: inherit;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 88% / 100% .42em;
+}
 .lede {
-  max-width: none;
-  font-size: clamp(1.15rem, 2vw, 1.5rem);
   margin: 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+@media (min-width: 641px) {
+  .lede span { display: block; }
 }
 .scroll-hint { margin-top: 10vh; }
 
@@ -255,10 +271,11 @@ h1 .line { display: block; }
 }
 .cta h2 {
   font-weight: 400;
-  font-size: clamp(3rem, 10vw, 9rem);
-  line-height: .95;
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  line-height: 1;
   letter-spacing: -.035em;
-  margin: 0 0 .3em;
+  margin: 0 0 .4em;
+  text-wrap: balance;
 }
 .cta p { font-size: clamp(1.1rem, 1.8vw, 1.4rem); max-width: 34ch; }
 /* three boxes side by side: the next meeting, the hardware list and the newsletter */
@@ -307,9 +324,6 @@ h1 .line { display: block; }
   border: 2px solid var(--ink);
 }
 .button:hover, .button:focus-visible { background: var(--green); border-color: var(--green); }
-/* the newsletter button: outlined */
-.button.secondary { background: transparent; color: var(--ink); }
-.button.secondary:hover, .button.secondary:focus-visible { background: var(--green); border-color: var(--green); color: var(--paper); }
 
 footer {
   padding: 24px clamp(20px, 4vw, 48px);
@@ -319,7 +333,15 @@ footer {
   color: var(--muted);
 }
 
-@media (max-width: 1000px) {
+/* small laptops and tablets: tighter boxes so that all three still fit next to each other */
+@media (min-width: 801px) and (max-width: 1150px) {
+  .boxes { gap: 1rem; }
+  .box { padding: 1.4rem 1.2rem 1.5rem; }
+  .box .meeting { grid-template-columns: 1fr; gap: 0; font-size: .85rem; overflow-wrap: anywhere; }
+  .box .meeting dd { margin-bottom: .5em; }
+  .box .button { font-size: .85rem; padding: .7em 1em; }
+}
+@media (max-width: 800px) {
   .boxes { grid-template-columns: 1fr; }
 }
 
